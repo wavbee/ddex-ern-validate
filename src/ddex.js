@@ -68,7 +68,7 @@ function localName(qname) {
 // Layer 1 — well-formedness. fast-xml-parser's validator returns the offending
 // line/column on failure, which we pass through in the error object.
 export function checkWellFormed(xml) {
-  const result = XMLValidator.validate(xml, { allowBooleanAttributes: true });
+  const result = XMLValidator.validate(xml);
   if (result === true) return { wellFormed: true };
   const err = result.err || {};
   return {
