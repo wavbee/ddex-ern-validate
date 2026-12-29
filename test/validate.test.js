@@ -80,6 +80,16 @@ test("POST /validate flags malformed XML at the xml layer", async () => {
   assert.deepEqual(body.layers_run, ["xml"]);
 });
 
+test("POST /validate rejects an attribute without a value before parsing", async () => {
+  const res = await postXml("<NewReleaseMessage MessageSchemaVersionId/>");
+  assert.equal(res.statusCode, 200);
+  const body = res.json();
+
+  assert.equal(body.well_formed, false);
+  assert.equal(body.errors[0].layer, "xml");
+  assert.deepEqual(body.layers_run, ["xml"]);
+});
+
 test("POST /validate handles an empty body", async () => {
   const res = await postXml("");
   assert.equal(res.statusCode, 200);
